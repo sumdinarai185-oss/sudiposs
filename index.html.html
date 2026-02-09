@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mr.sudip ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffb6c1,#ffe4e1);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container{
+  padding:20px;
+}
+
+h1{
+  color:#d6004c;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  margin-top:-5px;
+  font-size:15px;
+  color:#b3003b;
+}
+
+/* photos side by side */
+.photos{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.photos img{
+  width:200px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.message{
+  max-width:700px;
+  margin:auto;
+  font-size:16px;
+  line-height:1.7;
+  color:#444;
+  margin-top:20px;
+}
+
+#countdown{
+  font-size:22px;
+  margin:20px 0;
+  color:#b3003b;
+  font-weight:bold;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation: float 6s linear forwards;
+}
+
+@keyframes float{
+  from{
+    transform: translateY(0);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-100vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday, My cherry ❤️</h1>
+<p class="subtitle">For the most special person in my life 💗</p>
+
+<!-- ⭐ Photos -->
+<div class="photos">
+  <img src="c:\Users\User\Pictures\Camera Roll\ss.jpg" alt="His Photo">
+  <img src="c:\Users\User\Pictures\Camera Roll\png.jpg" alt="Our Photo">
+</div>
+
+<div id="countdown"></div>
+
+<div class="message">
+
+<p>
+Happy Birthday to someone who has become a very special part of my life.
+Today is not only your birthday, but also a reminder of how thankful I am
+to have you in my world.
+</p>
+
+<p>
+I may not always say everything perfectly, but I truly appreciate your
+efforts, your care, your time and the way you try for me.
+Your hard work, your patience and your small actions mean a lot more than
+big words.
+</p>
+<p>
+I wish you happiness, success, peace and a beautiful future ahead.
+May every dream you have slowly turn into reality.
+Please always believe in yourself, because you are capable of doing
+wonderful things.
+</p>
+
+<p>
+Once again, Happy Birthday.
+I hope today brings you smiles, warmth and many beautiful memories.
+❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+// Change birthday date here
+const birthday = new Date("2000-02-11 00:00:00").getTime();
+
+setInterval(function(){
+
+  const now = new Date().getTime();
+  const distance = birthday - now;
+
+  if(distance < 0){
+    document.getElementById("countdown").innerHTML =
+      "🎉 Happy Birthday! 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    "Countdown : " + days + " days " + hours + " hrs "
+    + minutes + " min " + seconds + " sec";
+
+}, 1000);
+
+
+// floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
